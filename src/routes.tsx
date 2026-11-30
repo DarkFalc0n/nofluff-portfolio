@@ -1,6 +1,10 @@
 import { Navigate, type RouteObject } from 'react-router'
+import { AboutSection } from './components/AboutSection'
 import { App } from './App'
+import { BlogList } from './components/BlogList'
+import { BlogPost } from './components/BlogPost'
 import { ExperienceTimeline } from './components/ExperienceTimeline'
+import { ProjectsSection } from './components/ProjectsSection'
 import { portfolio } from './data/portfolio'
 
 export const routes: RouteObject[] = [
@@ -8,12 +12,11 @@ export const routes: RouteObject[] = [
     path: '/',
     element: <App />,
     children: [
-      // About: intentionally empty for now.
-      { index: true },
+      { index: true, element: <AboutSection /> },
       { path: 'experience', element: <ExperienceTimeline items={portfolio.experience} /> },
-      // Projects and Blogs: intentionally empty for now.
-      { path: 'projects' },
-      { path: 'blogs' },
+      { path: 'projects', element: <ProjectsSection /> },
+      { path: 'blogs', element: <BlogList /> },
+      { path: 'blogs/:slug', element: <BlogPost /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

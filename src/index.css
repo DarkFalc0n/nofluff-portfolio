@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 /* Exported session transcripts contain code samples; they are not app source. */
 @source not '../session-*.md';
@@ -148,4 +149,141 @@
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
+}
+
+/*
+ * Blog prose. The typography plugin ships its own palette and type scale;
+ * remap both onto the site tokens so posts follow the theme and fonts.
+ */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: color-mix(in oklab, var(--foreground) 4%, transparent);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.prose :where(h1) {
+  font-size: 2em;
+}
+
+.prose :where(h2) {
+  font-size: 1.5em;
+}
+
+.prose :where(h3) {
+  font-size: 1.25em;
+}
+
+.prose :where(h4) {
+  font-size: 1.1em;
+}
+
+.prose :where(a) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose :where(a:hover) {
+  color: var(--muted-foreground);
+}
+
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: none;
+}
+
+.prose :where(code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: inherit;
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  padding: 0.1em 0.3em;
+}
+
+.prose :where(pre) {
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 1em;
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.prose :where(pre code) {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose :where(blockquote) {
+  border-left-width: 1px;
+}
+
+/*
+ * Syntax highlighting. Instead of shipping light/dark hljs themes, every
+ * token maps to the site's HSL variables, so one definition follows `.dark`.
+ */
+.hljs {
+  color: var(--foreground);
+  background: transparent;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: color-mix(in oklab, var(--muted-foreground) 75%, transparent);
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type,
+.hljs-name,
+.hljs-section,
+.hljs-title,
+.hljs-built_in,
+.hljs-strong {
+  color: var(--foreground);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-attribute,
+.hljs-template-variable,
+.hljs-addition,
+.hljs-deletion,
+.hljs-link,
+.hljs-meta {
+  color: var(--muted-foreground);
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: color-mix(in oklab, var(--muted-foreground) 80%, var(--foreground));
+}
+
+.hljs-emphasis {
+  font-style: italic;
 }
