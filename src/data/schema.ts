@@ -17,10 +17,12 @@ export const linkSchema = z.strictObject({
 export const experienceSchema = z.strictObject({
   company: text,
   role: text,
-  location: text,
+  /** Not every role on LinkedIn lists a location (remote, volunteer, ...). */
+  location: text.optional(),
   start: monthYear,
   end: endDate,
-  highlights: z.array(text).min(1),
+  /** Optional: some older roles have no description on the profile. */
+  highlights: z.array(text).default([]),
 })
 
 export const projectSchema = z.strictObject({
@@ -74,6 +76,7 @@ export const portfolioSchema = z.strictObject({
     .regex(/^\+?[0-9][0-9\s()-]{6,19}$/, 'Use a dialable phone number'),
   location: text.optional(),
   summary: text.optional(),
+  profile_image: z.string().optional(),
 
   /** Everywhere this person can be found online. */
   links: z.array(linkSchema).min(1),
