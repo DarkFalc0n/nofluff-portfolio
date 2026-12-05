@@ -76,6 +76,7 @@ export const portfolioSchema = z.strictObject({
     .regex(/^\+?[0-9][0-9\s()-]{6,19}$/, 'Use a dialable phone number'),
   location: text.optional(),
   summary: text.optional(),
+  profile_image: z.string().optional(),
 
   /** Everywhere this person can be found online. */
   links: z.array(linkSchema).min(1),

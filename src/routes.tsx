@@ -5,6 +5,7 @@ import { BlogList } from './components/BlogList'
 import { BlogPost } from './components/BlogPost'
 import { ExperienceTimeline } from './components/ExperienceTimeline'
 import { ProjectsSection } from './components/ProjectsSection'
+import { SkillsSection } from './components/SkillsSection'
 import { portfolio } from './data/portfolio'
 
 export const routes: RouteObject[] = [
@@ -12,7 +13,15 @@ export const routes: RouteObject[] = [
     path: '/',
     element: <App />,
     children: [
-      { index: true, element: <AboutSection /> },
+      {
+        index: true,
+        element: (
+          <>
+            <AboutSection />
+            <SkillsSection />
+          </>
+        ),
+      },
       { path: 'experience', element: <ExperienceTimeline items={portfolio.experience} /> },
       { path: 'projects', element: <ProjectsSection /> },
       { path: 'blogs', element: <BlogList /> },

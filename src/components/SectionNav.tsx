@@ -21,7 +21,7 @@ export function SectionNav() {
           end={to === '/'}
           className={({ isActive }) =>
             [
-              'font-body text-[12px] leading-[17px] font-thin uppercase tracking-[6px] text-foreground',
+              'font-body text-label font-thin uppercase tracking-[6px] text-foreground',
               isActive ? 'opacity-100' : 'opacity-50',
             ].join(' ')
           }
